@@ -11,22 +11,22 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Compiling Java Application'
-                bat 'javac Test.java'
+                echo 'Checking python Application'
+                bat 'python -m py compile app.py'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Executing Java Application Test'
-                bat 'java Test'
+                echo 'Executing automated tests'
+                bat 'pythobn-m unittest app'
             }
         }
 
         stage('Run Application') {
             steps {
-                echo 'Running Java Application'
-                bat 'java Test'
+                //echo 'Running Java Application'
+                bat 'python app.py'
             }
         }
     }
