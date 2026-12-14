@@ -12,14 +12,14 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Checking python Application'
-                bat 'python -m py compile app.py'
+                bat 'python -m py_compile app.py'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Executing automated tests'
-                bat 'pythobn-m unittest app'
+                bat 'python -m unittest app'
             }
         }
 
